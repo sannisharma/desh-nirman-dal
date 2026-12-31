@@ -1,5 +1,5 @@
-import HomePage from "@/components/homepage";
+import RenderHomepage from "@/components/homepage/render-homepage";
 
 export default function Home() {
-  return <HomePage />;
+  return <RenderHomepage language="en" />;
 }

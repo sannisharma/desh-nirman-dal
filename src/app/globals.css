@@ -308,8 +308,6 @@ button {
 .art-marker span:nth-child(3) { background: var(--green); }
 .art-caption { position: absolute; bottom: 23px; left: 24px; display: flex; align-items: center; gap: 11px; color: var(--white); }
 .art-caption-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 46%); border-radius: 50%; }
-.art-caption-mark .brand { width: 24px; height: 24px; }
-.art-caption-mark .brand-copy { display: none; }
 .art-caption-mark .brand-mark { width: 28px; height: 28px; color: white; }
 .art-caption strong,.art-caption small { display: block; }
 .art-caption strong { font-size: 10px; font-weight: 550; }
@@ -319,8 +317,22 @@ button {
 .hero-bottom-line { position: absolute; right: 0; bottom: 30px; left: 0; display: flex; align-items: center; gap: 15px; color: #909790; font-size: 9px; letter-spacing: .07em; }
 .bottom-line { width: 47px; height: 1px; background: #c7cbc4; }
 
+.why-section { padding: 72px 0; background: #f6f5f0; border-bottom: 1px solid var(--line); }
+.why-layout { display: grid; grid-template-columns: 150px minmax(0, 1fr) 190px; gap: 48px; align-items: center; }
+.why-index { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: #788177; font-size: 8px; letter-spacing: .14em; }
+.why-index > span:first-child { color: var(--saffron); font-size: 12px; }
+.why-index-rule { width: 32px; height: 1px; background: #cbd0c7; }
+.why-copy { max-width: 650px; }
+.why-copy h2,.vision-copy-card h2,.governance-section h2,.leadership-panel h2,.transparency-panel h2 { margin: 0; color: var(--navy); font-size: clamp(30px, 3.5vw, 42px); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; }
+.why-copy .eyebrow { margin-bottom: 17px; }
+.why-note { display: flex; align-items: center; gap: 12px; color: #718078; font-size: 8px; letter-spacing: .11em; line-height: 1.8; }
+.why-note p { margin: 0; }
+.why-note-mark { color: var(--saffron); font-size: 22px; }
+
 .vision-section { padding: 100px 0; background: #f0f1ec; }
 .vision-grid { display: grid; grid-template-columns: 1fr .87fr; gap: 90px; align-items: center; }
+.vision-copy-card { max-width: 500px; }
+.vision-copy-card .eyebrow { margin-bottom: 20px; }
 .section-heading h2,.leadership-main > h2 { max-width: 500px; font-size: clamp(34px, 4vw, 47px); line-height: 1.16; }
 .section-intro { max-width: 465px; margin: 19px 0 0; color: var(--ink-muted); font-size: 13px; line-height: 1.9; }
 .mission-card { min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 26px 19px; background: var(--navy); color: white; }
@@ -333,6 +345,17 @@ button {
 .mission-card h3 { max-width: 390px; margin: 0; color: white; font-size: 27px; font-weight: 450; letter-spacing: -.045em; line-height: 1.25; }
 .mission-card-content > p:last-child { margin: 14px 0 0; color: #c4cdd3; font-size: 11px; line-height: 1.75; }
 .mission-card-bottom .tricolor-rule i { width: 12px; }
+
+.governance-section { padding: 100px 0 94px; }
+.governance-section .section-heading--wide { margin-bottom: 39px; }
+.governance-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.governance-card { min-height: 205px; padding: 22px 22px 24px; border-right: 1px solid var(--line); }
+.governance-card:first-child { border-left: 1px solid var(--line); }
+.governance-number { display: block; color: #969f96; font-size: 9px; letter-spacing: .12em; }
+.governance-accent { width: 18px; height: 2px; display: block; margin: 19px 0 15px; background: var(--saffron); }
+.governance-card:nth-child(even) .governance-accent { background: var(--green); }
+.governance-card h3 { margin: 0; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.governance-card p { margin: 9px 0 0; color: var(--ink-muted); font-size: 10px; line-height: 1.8; }
 
 .issues-section { padding: 108px 0 96px; }
 .section-heading--wide { margin-bottom: 43px; }
@@ -353,8 +376,33 @@ button {
 .issue-card:nth-child(even) .issue-accent { background: var(--green); }
 .policy-note { display: flex; gap: 9px; max-width: 670px; margin: 16px 0 0; color: #858d8a; font-size: 10px; line-height: 1.7; }
 .policy-note > span { width: 14px; height: 14px; flex: 0 0 14px; display: grid; place-items: center; border: 1px solid #b9c0b9; border-radius: 50%; font-size: 9px; }
+.policy-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -18px 0 28px; }
+.policy-status p { flex-basis: 100%; margin: 2px 0 0; color: #758078; font-size: 10px; line-height: 1.7; }
+.status-label { display: inline-flex; align-items: center; width: fit-content; padding: 6px 9px; border: 1px solid #d7ddd4; border-radius: 2px; background: #f2f3ed; color: #53675b; font-size: 8px; font-weight: 650; letter-spacing: .04em; line-height: 1.4; }
+.status-label--muted { border-color: #e0ddd3; background: #f7f4eb; color: #8b6d4c; }
+.status-label--quiet { padding: 0; border: 0; background: transparent; color: #748078; }
+.status-label--light { border-color: rgb(255 255 255 / 25%); background: rgb(255 255 255 / 8%); color: #e7e9e3; }
+.issue-card-bottom { flex-wrap: wrap; }
+.publication-note { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; max-width: 760px; margin: 15px 0 0; color: #818a83; font-size: 9px; line-height: 1.7; }
+.publication-dot { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--saffron); }
 
 .leadership-section { padding: 100px 0; background: #f0f1ec; }
+.leadership-transparency-layout { display: grid; grid-template-columns: 1.05fr .8fr; gap: 70px; align-items: stretch; }
+.leadership-panel { padding: 8px 0; }
+.leadership-panel-icon { width: 38px; height: 38px; margin-bottom: 22px; color: var(--navy); }
+.leadership-panel-icon .brand-mark { width: 38px; height: 38px; }
+.leadership-panel > .eyebrow { margin-bottom: 17px; }
+.leadership-panel h2 { max-width: 540px; }
+.leadership-panel > .section-intro { max-width: 570px; }
+.leadership-panel .principles-list { margin-top: 28px; }
+.publication-note--panel { margin-top: 18px; padding-top: 14px; border-top: 1px solid #dcded8; }
+.transparency-panel { min-height: 430px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: 34px 32px 27px; background: var(--navy); color: white; }
+.transparency-panel::after { width: 230px; height: 230px; position: absolute; right: -132px; bottom: -132px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 50%; box-shadow: 0 0 0 22px rgb(255 255 255 / 4%), 0 0 0 46px rgb(255 255 255 / 3%); content: ""; }
+.transparency-symbol { margin-bottom: 28px; color: var(--saffron); font-size: 25px; }
+.transparency-panel .eyebrow { margin-bottom: 14px; }
+.transparency-panel h2 { color: white; font-size: clamp(27px, 3vw, 35px); }
+.transparency-panel > p { margin: 15px 0 26px; color: #c7cfd4; font-size: 11px; line-height: 1.85; }
+.transparency-status { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: auto; padding-top: 15px; border-top: 1px solid rgb(255 255 255 / 16%); color: #d4d8d1; font-size: 9px; line-height: 1.7; }
 .leadership-layout { display: grid; grid-template-columns: 1fr .74fr; gap: 93px; align-items: center; }
 .leadership-main > .eyebrow { margin-bottom: 20px; }
 .leadership-main > .section-intro { max-width: 520px; }
@@ -381,12 +429,12 @@ button {
 .join-content .eyebrow { margin-bottom: 18px; }
 .join-content h2 { max-width: 590px; color: white; font-size: clamp(34px, 4vw, 47px); line-height: 1.14; }
 .join-content > p:not(.eyebrow) { max-width: 470px; margin: 15px 0 22px; color: #bac4ca; font-size: 12px; line-height: 1.8; }
+.join-content .join-notice { margin: 13px 0 0; padding-left: 10px; border-left: 2px solid var(--saffron); color: #d5dce0; font-size: 10px; }
 .button--light { min-height: 44px; background: #f6f4ec; color: var(--navy); }
 .button--light:hover { background: white; }
 .join-orbit { position: absolute; right: 4%; top: -61%; width: 510px; height: 510px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; }
 .join-orbit--two { right: 9%; top: -35%; width: 370px; height: 370px; border-color: rgb(255 255 255 / 9%); }
 .join-mark { position: absolute; right: 10%; bottom: 34px; display: flex; align-items: center; gap: 12px; color: rgb(255 255 255 / 65%); font-size: 8px; letter-spacing: .16em; line-height: 1.7; }
-.join-mark .brand-copy { display: none; }
 .join-mark .brand-mark { color: rgb(255 255 255 / 80%); }
 
 .site-footer { padding: 59px 0 21px; background: #f4f3ee; }
@@ -406,6 +454,11 @@ button {
 .transparency-note .transparency-dot { margin-top: 6px; background: var(--green); }
 .transparency-note p { max-width: 880px; margin: 0; color: #727d78; font-size: 9px; line-height: 1.8; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; color: #969b94; font-size: 8px; letter-spacing: .04em; }
+.footer-contact-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; padding: 15px 0; border-top: 1px solid #dedfd9; border-bottom: 1px solid #dedfd9; }
+.footer-contact-note p { margin: 0; color: #727d78; font-size: 9px; line-height: 1.7; }
+.footer-contact-note strong { color: var(--navy); font-weight: 600; }
+.footer-bottom > a { display: inline-flex; align-items: center; gap: 7px; color: #707c78; text-decoration: none; }
+.footer-bottom > a svg { width: 12px; height: 12px; transform: rotate(-45deg); }
 
 .homepage--hindi { font-family: "Noto Sans Devanagari", "Mangal", var(--font-geist-sans), sans-serif; }
 .homepage--hindi .hero h1,.homepage--hindi .section-heading h2,.homepage--hindi .leadership-main > h2,.homepage--hindi .join-content h2 { font-family: "Noto Sans Devanagari", "Mangal", var(--font-geist-sans), sans-serif; letter-spacing: -.045em; line-height: 1.36; }
@@ -418,14 +471,26 @@ a:focus-visible,button:focus-visible { outline: 3px solid #d99253; outline-offse
 @media (max-width: 980px) {
   .page-shell { width: min(100% - 48px, 820px); }
   .header-inner { gap: 14px; }
-  .main-nav { gap: 18px; }
+  .main-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 18px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 15px 20px rgb(18 37 51 / 8%); }
+  .main-nav--open { display: flex; }
+  .main-nav a { padding: 13px 2px; border-bottom: 1px solid #eeede8; font-size: 13px; }
+  .main-nav a:last-child { border-bottom: 0; }
   .header-actions { gap: 14px; margin-left: 10px; }
-  .header-join { padding: 11px 12px; }
+  .header-join { display: none; }
+  .menu-toggle { width: 34px; height: 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 1px solid #dfe2dc; border-radius: 3px; background: transparent; cursor: pointer; }
+  .menu-toggle span { width: 14px; height: 1px; background: var(--navy); }
   .hero { min-height: 530px; grid-template-columns: .92fr 1.08fr; gap: 30px; }
   .hero h1 { font-size: clamp(42px, 6vw, 59px); }
   .hero-art { height: 380px; }
   .art-sun { right: 28px; }
-  .vision-grid,.leadership-layout { gap: 45px; }
+  .why-layout { grid-template-columns: 100px minmax(0, 1fr); gap: 30px; }
+  .why-note { display: none; }
+  .vision-grid { gap: 45px; }
+  .governance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .governance-card:nth-child(3) { border-left: 1px solid var(--line); }
+  .governance-card:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .leadership-transparency-layout { gap: 35px; }
+  .footer-main { gap: 36px; }
   .issues-grid { grid-template-columns: repeat(2, 1fr); }
   .issue-card { border-bottom: 1px solid var(--line); }
   .issue-card:nth-child(3) { border-left: 1px solid var(--line); }
@@ -464,7 +529,11 @@ a:focus-visible,button:focus-visible { outline: 3px solid #d99253; outline-offse
   .art-orbit--two { width: 390px; height: 135px; top: 89px; left: 0; }
   .hero-bottom-line { bottom: 28px; }
   .vision-section,.leadership-section { padding: 73px 0; }
-  .vision-grid,.leadership-layout { grid-template-columns: 1fr; gap: 36px; }
+  .why-layout { grid-template-columns: 1fr; gap: 20px; }
+  .why-index { flex-direction: row; align-items: center; }
+  .why-index-rule { width: 22px; }
+  .why-note { display: flex; }
+  .vision-grid,.leadership-transparency-layout { grid-template-columns: 1fr; gap: 30px; }
   .section-heading h2,.leadership-main > h2 { font-size: clamp(34px, 9vw, 43px); }
   .section-intro { margin-top: 14px; font-size: 12px; }
   .mission-card { min-height: 300px; padding: 21px; }
@@ -474,20 +543,26 @@ a:focus-visible,button:focus-visible { outline: 3px solid #d99253; outline-offse
   .issues-heading-row { display: block; }
   .issues-heading-row .section-intro { margin-top: 13px; }
   .issues-grid { grid-template-columns: 1fr; }
+  .policy-status { margin-top: -8px; }
+  .governance-grid { grid-template-columns: 1fr; }
+  .governance-card,.governance-card:first-child,.governance-card:nth-child(3) { min-height: 0; padding: 19px 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); border-top: 0; }
+  .governance-card:last-child { border-bottom: 0; }
+  .governance-accent { margin: 13px 0 10px; }
   .issue-card,.issue-card:first-child,.issue-card:nth-child(2),.issue-card:nth-child(3) { min-height: 220px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
   .issue-card:last-child { border-bottom: 0; }
   .issue-card h3 { margin-top: 18px; font-size: 17px; }
   .issue-card > p { max-width: 420px; margin: 8px 0 17px; font-size: 11px; }
   .policy-note { font-size: 9px; }
-  .leadership-layout { gap: 35px; }
+  .leadership-transparency-layout { gap: 28px; }
   .principles-list { margin-top: 26px; }
   .principle { grid-template-columns: 29px 1fr 20px; gap: 8px; }
   .principle h3 { font-size: 12px; }
   .principle p { font-size: 9px; }
   .eligibility-card { min-height: 390px; padding: 28px 24px 23px; }
   .eligibility-icon { margin-bottom: 22px; }
+  .transparency-panel { min-height: 360px; padding: 28px 24px 23px; }
   .join-section { padding: 67px 0 75px; }
-  .join-panel { min-height: 395px; padding: 38px 25px; align-items: flex-start; }
+  .join-panel { min-height: 430px; padding: 38px 25px; align-items: flex-start; }
   .join-content h2 { font-size: clamp(34px, 9vw, 44px); }
   .join-content > p:not(.eyebrow) { font-size: 11px; }
   .join-orbit { width: 330px; height: 330px; right: -130px; top: 35%; }
