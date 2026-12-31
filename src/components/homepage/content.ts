@@ -1,11 +1,17 @@
 export type Language = "en" | "hi";
-export type SectionId = "vision" | "issues" | "leadership" | "join";
+export type SectionId = "why" | "vision" | "governance" | "priorities" | "leadership-transparency" | "join";
 export type IssueIconName = "opportunity" | "services" | "trust" | "future";
 
-export interface Issue {
+export interface StatusLabels {
+  proposedPriority: string;
+  underDevelopment: string;
+  awaitingPublication: string;
+  comingSoon: string;
+}
+
+export interface AgendaItem {
   title: string;
   body: string;
-  tag: string;
   icon: IssueIconName;
 }
 
@@ -23,106 +29,191 @@ export interface HomeCopy {
   heroEyebrow: string;
   heroTitle: string;
   heroText: string;
-  explore: string;
-  joinLink: string;
+  heroAgendaCta: string;
+  heroJoinCta: string;
   visual: string;
   visualSub: string;
-  visionLabel: string;
+  whyEyebrow: string;
+  whyTitle: string;
+  whyText: string;
+  visionEyebrow: string;
   visionTitle: string;
   visionText: string;
-  missionLabel: string;
+  missionEyebrow: string;
   missionTitle: string;
   missionText: string;
-  issuesLabel: string;
-  issuesTitle: string;
-  issuesIntro: string;
-  policyNote: string;
-  issues: Issue[];
-  principlesLabel: string;
-  principlesTitle: string;
-  principlesIntro: string;
-  principles: Principle[];
-  eligibilityTitle: string;
-  eligibilityText: string;
-  eligibilityNote: string;
-  joinLabel: string;
+  governanceEyebrow: string;
+  governanceTitle: string;
+  governanceText: string;
+  governancePrinciples: Principle[];
+  prioritiesEyebrow: string;
+  prioritiesTitle: string;
+  prioritiesText: string;
+  policyDisclaimer: string;
+  comingSoonText: string;
+  statuses: StatusLabels;
+  priorities: AgendaItem[];
+  leadershipEyebrow: string;
+  leadershipTitle: string;
+  leadershipText: string;
+  leadershipPrinciples: Principle[];
+  profilesNote: string;
+  transparencyEyebrow: string;
+  transparencyTitle: string;
+  transparencyText: string;
+  disclosuresNote: string;
+  joinEyebrow: string;
   joinTitle: string;
   joinText: string;
+  joinNotice: string;
   joinCta: string;
-  transparencyLabel: string;
-  transparencyText: string;
   footerLine: string;
-  contact: string;
-  transparency: string;
-  top: string;
+  footerContact: string;
+  footerContactNote: string;
+  footerTransparency: string;
+  footerTop: string;
   copyright: string;
 }
 
 export const content: Record<Language, HomeCopy> = {
   en: {
-    announcement: "A proposed national initiative for a better India",
-    nav: { vision: "Our vision", issues: "The issues", leadership: "Leadership", join: "Join us" },
+    announcement: "A proposed national initiative · Policies under development",
+    nav: { why: "About", vision: "Vision", governance: "Governance", priorities: "Agenda", "leadership-transparency": "Leadership", join: "Join" },
     switch: "हिन्दी", menu: "Open navigation", close: "Close navigation",
-    heroEyebrow: "A new chapter in public life", heroTitle: "A better India is built, together.",
-    heroText: "India Reform Party is a proposed national initiative rooted in the belief that progress begins when every voice counts and public service works for everyone.",
-    explore: "Explore our vision", joinLink: "Be part of the conversation", visual: "Progress, by participation", visualSub: "Many voices. A shared future.",
-    visionLabel: "Why we’re here", visionTitle: "Good governance should be felt in everyday life.",
-    visionText: "We imagine an India where opportunity is within reach, public institutions earn trust, and decisions are shaped with the people they affect.",
-    missionLabel: "Our mission", missionTitle: "Turn shared aspirations into practical, people-first action.",
-    missionText: "Listen widely. Set clear priorities. Measure what matters. Keep public life open, accountable and focused on outcomes that improve lives.",
-    issuesLabel: "The work ahead", issuesTitle: "Start with the things that shape daily life.",
-    issuesIntro: "These are proposed priorities for public discussion—not final policy. Lasting solutions begin by listening, testing what works and being honest about results.",
-    policyNote: "Proposed priorities for discussion; detailed policies will follow public consultation.",
-    issues: [
-      { title: "Opportunity & livelihoods", body: "Connect learning to real opportunities, back local enterprise and make it easier for people to build secure livelihoods.", tag: "Dignity through work", icon: "opportunity" },
-      { title: "Public services that deliver", body: "Make essential services easier to access, set clear service standards and track delivery where people can see it.", tag: "Reliable, accessible services", icon: "services" },
-      { title: "Trust & accountability", body: "Support open decision-making, responsible use of public resources and meaningful ways for communities to be heard.", tag: "Institutions people trust", icon: "trust" },
-      { title: "A future-ready India", body: "Pair sustainable growth with resilient communities, cleaner surroundings and thoughtful use of technology.", tag: "Progress that lasts", icon: "future" },
+    heroEyebrow: "India Reform Party · A proposed national initiative",
+    heroTitle: "Bring professional thinking into public service.",
+    heroText: "India Reform Party welcomes the contribution of experience across technology, engineering, management, education, healthcare and other fields—alongside citizens’ knowledge, constitutional values and democratic accountability.",
+    heroAgendaCta: "Explore proposed priorities", heroJoinCta: "Learn about participation",
+    visual: "Progress, by participation", visualSub: "Expertise in service of the public.",
+    whyEyebrow: "Why this initiative",
+    whyTitle: "Professional experience in service of the public.",
+    whyText: "India’s public challenges benefit from careful problem-solving and accountable administration. Professionals can contribute valuable knowledge, while decisions remain inclusive, shaped by citizens and accountable through democratic institutions.",
+    visionEyebrow: "Our vision",
+    visionTitle: "A capable, accountable and inclusive India.",
+    visionText: "We aspire to an India where public institutions earn trust, opportunity is within reach, and decisions are shaped with the people they affect.",
+    missionEyebrow: "Our mission",
+    missionTitle: "Turn shared priorities into accountable public action.",
+    missionText: "Listen to citizens and practitioners, develop evidence-informed proposals, make objectives understandable, and report progress and limitations openly.",
+    governanceEyebrow: "Governance model",
+    governanceTitle: "Expertise that strengthens democratic accountability.",
+    governanceText: "Professional knowledge should inform public decisions—not replace citizens, elected responsibility or constitutional safeguards. This is a proposed approach, not an established governance structure.",
+    governancePrinciples: [
+      { title: "Citizen voice", body: "Make room for public experience, consultation and informed disagreement." },
+      { title: "Professional contribution", body: "Bring relevant expertise to complex public challenges and explain it in accessible language." },
+      { title: "Democratic accountability", body: "Respect constitutional institutions and the responsibilities of elected leadership." },
+      { title: "Evidence and openness", body: "Explain reasoning, identify uncertainty and make outcomes easier to scrutinize." },
     ],
-    principlesLabel: "The standard we set", principlesTitle: "Leadership is a responsibility, not a privilege.",
-    principlesIntro: "We believe public leadership should be earned through service and guided by values that hold up to scrutiny.",
-    principles: [
+    prioritiesEyebrow: "Policy and development agenda",
+    prioritiesTitle: "Proposed priorities, developed in the open.",
+    prioritiesText: "These themes are proposed priorities for public discussion. Detailed policy material is under development.",
+    policyDisclaimer: "These are proposed priorities. They are not officially adopted or implemented policies.",
+    comingSoonText: "Detailed policy publications are forthcoming as proposals are developed; no publication date is being promised.",
+    statuses: {
+      proposedPriority: "Proposed Priority",
+      underDevelopment: "Under Development",
+      awaitingPublication: "Awaiting Publication",
+      comingSoon: "Coming Soon",
+    },
+    priorities: [
+      { title: "Education and Employment", body: "Explore quality learning, skills, pathways to work and dignified livelihood opportunities.", icon: "opportunity" },
+      { title: "Technology and Digital India", body: "Explore accessible, reliable public services, with attention to privacy and people who need assisted access.", icon: "services" },
+      { title: "Economic Development", body: "Explore enterprise, infrastructure, regional opportunity and durable public value.", icon: "future" },
+      { title: "Transparency and Accountability", body: "Explore open decision-making, responsible use of public resources and clear accountability.", icon: "trust" },
+    ],
+    leadershipEyebrow: "Leadership and accountability",
+    leadershipTitle: "Leadership grounded in service and accountability.",
+    leadershipText: "Professional capability matters, but public leadership must remain open, democratic, constitutional and accountable to citizens.",
+    leadershipPrinciples: [
       { title: "Constitution first", body: "Respect democratic institutions, equal dignity and the rule of law." },
       { title: "Integrity in action", body: "Be truthful, disclose interests and use public resources responsibly." },
-      { title: "Listen before leading", body: "Make space for disagreement and include the people most affected." },
+      { title: "Listen before leading", body: "Include public experience and make room for disagreement." },
       { title: "Service over status", body: "Put public outcomes ahead of personal recognition or advantage." },
     ],
-    eligibilityTitle: "Who can take part?", eligibilityText: "People who share democratic, constitutional values and are ready to contribute with integrity, respect and a spirit of service are welcome in this conversation. Any formal membership or leadership criteria will be published clearly once established.", eligibilityNote: "A proposed starting point — not a formal membership policy.",
-    joinLabel: "Your voice belongs here", joinTitle: "Change is stronger when more people shape it.", joinText: "India’s future is a shared responsibility. Bring your questions, experience and ideas as this initiative takes shape.", joinCta: "Read our principles",
-    transparencyLabel: "Built in the open", transparencyText: "This is a proposed initiative. Its formal structure, participation process and policies are being developed and will be shared transparently as they are confirmed. A public contact channel will be published once established.",
-    footerLine: "Ideas for a more capable, accountable and inclusive India.", contact: "Contact & participation", transparency: "Transparency", top: "Back to top", copyright: "© 2026 India Reform Party initiative. All rights reserved.",
+    profilesNote: "No leadership profiles or designations are published until verified information is available.",
+    transparencyEyebrow: "Transparency commitment",
+    transparencyTitle: "Public accountability, clearly explained.",
+    transparencyText: "The initiative is committed to public accountability and to future financial disclosures, subject to applicable legal requirements. No financial disclosures are being represented as currently available.",
+    disclosuresNote: "Future financial disclosures · subject to applicable legal requirements",
+    joinEyebrow: "Join the Movement",
+    joinTitle: "Learn how people may contribute as the initiative develops.",
+    joinText: "Professional experience, community knowledge and thoughtful questions can all contribute to public life. The formal participation process has not yet been approved.",
+    joinNotice: "This page is informational only. There is no membership registration and no personal information is collected.",
+    joinCta: "Read the governance approach",
+    footerLine: "Ideas for a more capable, accountable and inclusive India.",
+    footerContact: "Contact Us",
+    footerContactNote: "Verified contact details will be published here.",
+    footerTransparency: "Transparency commitment",
+    footerTop: "Back to top",
+    copyright: "© 2027 India Reform Party initiative.",
   },
   hi: {
-    announcement: "बेहतर भारत के लिए एक प्रस्तावित राष्ट्रीय पहल",
-    nav: { vision: "हमारी दृष्टि", issues: "प्रमुख मुद्दे", leadership: "नेतृत्व", join: "हमसे जुड़ें" },
+    announcement: "एक प्रस्तावित राष्ट्रीय पहल · नीतियाँ विकासाधीन",
+    nav: { why: "परिचय", vision: "दृष्टि", governance: "शासन", priorities: "एजेंडा", "leadership-transparency": "नेतृत्व", join: "जुड़ें" },
     switch: "English", menu: "नेविगेशन खोलें", close: "नेविगेशन बंद करें",
-    heroEyebrow: "जनजीवन में एक नया अध्याय", heroTitle: "बेहतर भारत, मिलकर बनाएँ।",
-    heroText: "भारत सुधार पार्टी एक प्रस्तावित राष्ट्रीय पहल है। हमारा विश्वास है कि प्रगति तब शुरू होती है जब हर आवाज़ को महत्व मिले और जनसेवा सभी के लिए काम करे।",
-    explore: "हमारी दृष्टि जानें", joinLink: "इस संवाद का हिस्सा बनें", visual: "भागीदारी से प्रगति", visualSub: "अनेक आवाज़ें। साझा भविष्य।",
-    visionLabel: "हमारा उद्देश्य", visionTitle: "सुशासन का असर रोज़मर्रा की ज़िंदगी में दिखना चाहिए।",
-    visionText: "हम ऐसे भारत की कल्पना करते हैं जहाँ अवसर सबकी पहुँच में हों, सार्वजनिक संस्थानों पर भरोसा हो और निर्णय उन लोगों के साथ मिलकर लिए जाएँ जिन पर उनका असर पड़ता है।",
-    missionLabel: "हमारा ध्येय", missionTitle: "साझी आकांक्षाओं को जनहित के व्यावहारिक कदमों में बदलना।",
-    missionText: "सबकी सुनें। स्पष्ट प्राथमिकताएँ तय करें। ज़रूरी परिणामों को मापें। जनजीवन को खुला, जवाबदेह और जीवन बेहतर बनाने वाले कामों पर केंद्रित रखें।",
-    issuesLabel: "आगे का काम", issuesTitle: "रोज़मर्रा की ज़िंदगी से जुड़े मुद्दों से शुरुआत।",
-    issuesIntro: "ये सार्वजनिक चर्चा के लिए प्रस्तावित प्राथमिकताएँ हैं, अंतिम नीतियाँ नहीं। टिकाऊ समाधान सुनने, कारगर तरीकों को परखने और परिणामों के प्रति ईमानदार रहने से शुरू होते हैं।",
-    policyNote: "प्रस्तावित प्राथमिकताएँ; विस्तृत नीतियाँ सार्वजनिक परामर्श के बाद तय होंगी।",
-    issues: [
-      { title: "अवसर और आजीविका", body: "शिक्षा को वास्तविक अवसरों से जोड़ें, स्थानीय उद्यमों को सहारा दें और सुरक्षित आजीविका बनाने के रास्ते आसान करें।", tag: "काम से सम्मान", icon: "opportunity" },
-      { title: "जनसेवाएँ जो काम करें", body: "ज़रूरी सेवाओं तक पहुँच आसान करें, सेवा के स्पष्ट मानक तय करें और प्रगति को सार्वजनिक रूप से मापें।", tag: "भरोसेमंद, सुलभ सेवाएँ", icon: "services" },
-      { title: "विश्वास और जवाबदेही", body: "खुले निर्णय, सार्वजनिक संसाधनों का ज़िम्मेदार उपयोग और समुदायों की बात सुनने के सार्थक अवसर बढ़ाएँ।", tag: "विश्वसनीय संस्थाएँ", icon: "trust" },
-      { title: "भविष्य के लिए तैयार भारत", body: "टिकाऊ विकास को सशक्त समुदायों, स्वच्छ परिवेश और तकनीक के समझदारीपूर्ण उपयोग के साथ आगे बढ़ाएँ।", tag: "टिकाऊ प्रगति", icon: "future" },
+    heroEyebrow: "भारत सुधार पार्टी · एक प्रस्तावित राष्ट्रीय पहल",
+    heroTitle: "जनसेवा में पेशेवर सोच और नागरिक भागीदारी।",
+    heroText: "भारत सुधार पार्टी तकनीक, इंजीनियरिंग, प्रबंधन, शिक्षा, स्वास्थ्य सेवा और अन्य क्षेत्रों के अनुभव का योगदान आमंत्रित करती है—नागरिकों के ज्ञान, संवैधानिक मूल्यों और लोकतांत्रिक जवाबदेही के साथ।",
+    heroAgendaCta: "प्रस्तावित प्राथमिकताएँ देखें", heroJoinCta: "भागीदारी के बारे में जानें",
+    visual: "भागीदारी से प्रगति", visualSub: "जनहित में विशेषज्ञता का योगदान।",
+    whyEyebrow: "यह पहल क्यों",
+    whyTitle: "जनहित में पेशेवर अनुभव का योगदान।",
+    whyText: "भारत की सार्वजनिक चुनौतियों के लिए सोच-समझकर समस्या-समाधान और जवाबदेह प्रशासन ज़रूरी हैं। पेशेवर लोग उपयोगी ज्ञान दे सकते हैं, जबकि निर्णय समावेशी रहें, नागरिकों के अनुभव से आकार लें और लोकतांत्रिक संस्थाओं के प्रति जवाबदेह हों।",
+    visionEyebrow: "हमारी दृष्टि",
+    visionTitle: "सक्षम, जवाबदेह और समावेशी भारत।",
+    visionText: "हम ऐसे भारत की आकांक्षा करते हैं जहाँ सार्वजनिक संस्थाएँ विश्वास अर्जित करें, अवसर सबकी पहुँच में हों और निर्णय उन लोगों के साथ मिलकर लिए जाएँ जिन पर उनका असर पड़ता है।",
+    missionEyebrow: "हमारा ध्येय",
+    missionTitle: "साझी प्राथमिकताओं को जवाबदेह जनसेवा में बदलना।",
+    missionText: "नागरिकों और विशेषज्ञों की सुनें, प्रमाण-आधारित प्रस्ताव विकसित करें, उद्देश्यों को स्पष्ट रखें और प्रगति तथा सीमाओं की खुलकर जानकारी दें।",
+    governanceEyebrow: "शासन व्यवस्था का दृष्टिकोण",
+    governanceTitle: "लोकतांत्रिक जवाबदेही को सशक्त करती विशेषज्ञता।",
+    governanceText: "पेशेवर ज्ञान सार्वजनिक निर्णयों को दिशा दे—न कि नागरिकों, निर्वाचित नेतृत्व की जवाबदेही या संवैधानिक सुरक्षा का स्थान ले। यह एक प्रस्तावित दृष्टिकोण है, स्थापित शासन संरचना नहीं।",
+    governancePrinciples: [
+      { title: "नागरिकों की आवाज़", body: "जन-अनुभव, परामर्श और सूचित असहमति के लिए जगह बनाएँ।" },
+      { title: "पेशेवर योगदान", body: "जटिल सार्वजनिक चुनौतियों में संबंधित विशेषज्ञता जोड़ें और उसे सरल भाषा में समझाएँ।" },
+      { title: "लोकतांत्रिक जवाबदेही", body: "संवैधानिक संस्थाओं और निर्वाचित नेतृत्व की ज़िम्मेदारियों का सम्मान करें।" },
+      { title: "प्रमाण और खुलापन", body: "तर्क स्पष्ट करें, अनिश्चितता स्वीकारें और परिणामों की जाँच आसान बनाएँ।" },
     ],
-    principlesLabel: "हमारे नेतृत्व के मानक", principlesTitle: "नेतृत्व विशेषाधिकार नहीं, ज़िम्मेदारी है।",
-    principlesIntro: "हम मानते हैं कि जननेतृत्व सेवा से अर्जित होना चाहिए और ऐसे मूल्यों से निर्देशित होना चाहिए जिनकी खुलकर जाँच हो सके।",
-    principles: [
+    prioritiesEyebrow: "नीति एवं विकास एजेंडा",
+    prioritiesTitle: "खुलेपन के साथ विकसित होती प्रस्तावित प्राथमिकताएँ।",
+    prioritiesText: "ये विषय सार्वजनिक चर्चा के लिए प्रस्तावित प्राथमिकताएँ हैं। विस्तृत नीति सामग्री विकासाधीन है।",
+    policyDisclaimer: "ये प्राथमिकताएँ प्रस्तावित हैं; इन्हें आधिकारिक रूप से स्वीकृत या लागू नीतियों के रूप में प्रस्तुत नहीं किया जा रहा है।",
+    comingSoonText: "प्रस्ताव विकसित होने के साथ विस्तृत नीति प्रकाशन उपलब्ध होंगे; प्रकाशन की कोई तारीख़ घोषित नहीं की जा रही है।",
+    statuses: {
+      proposedPriority: "प्रस्तावित प्राथमिकता",
+      underDevelopment: "विकासाधीन",
+      awaitingPublication: "प्रकाशन की प्रतीक्षा में",
+      comingSoon: "जल्द उपलब्ध होगा",
+    },
+    priorities: [
+      { title: "शिक्षा और रोज़गार", body: "गुणवत्तापूर्ण शिक्षा, कौशल, काम तक पहुँच और सम्मानजनक आजीविका के अवसरों पर विचार।", icon: "opportunity" },
+      { title: "तकनीक और डिजिटल भारत", body: "सुलभ और भरोसेमंद जनसेवाओं पर विचार, निजता और सहायता-आधारित पहुँच का ध्यान रखते हुए।", icon: "services" },
+      { title: "आर्थिक विकास", body: "उद्यम, बुनियादी ढाँचे, क्षेत्रीय अवसरों और टिकाऊ जनहित पर विचार।", icon: "future" },
+      { title: "पारदर्शिता और जवाबदेही", body: "खुले निर्णय, सार्वजनिक संसाधनों के ज़िम्मेदार उपयोग और स्पष्ट जवाबदेही पर विचार।", icon: "trust" },
+    ],
+    leadershipEyebrow: "नेतृत्व और जवाबदेही",
+    leadershipTitle: "सेवा और जवाबदेही पर आधारित नेतृत्व।",
+    leadershipText: "पेशेवर क्षमता महत्वपूर्ण है, पर जननेतृत्व खुला, लोकतांत्रिक, संवैधानिक और नागरिकों के प्रति जवाबदेह रहना चाहिए।",
+    leadershipPrinciples: [
       { title: "संविधान सर्वोपरि", body: "लोकतांत्रिक संस्थाओं, समान गरिमा और कानून के शासन का सम्मान।" },
       { title: "आचरण में ईमानदारी", body: "सच बोलें, हितों का खुलासा करें और सार्वजनिक संसाधनों का ज़िम्मेदारी से उपयोग करें।" },
-      { title: "नेतृत्व से पहले सुनना", body: "असहमति के लिए जगह बनाएँ और प्रभावित लोगों को शामिल करें।" },
+      { title: "नेतृत्व से पहले सुनना", body: "जन-अनुभव को शामिल करें और असहमति के लिए जगह बनाएँ।" },
       { title: "पद से ऊपर सेवा", body: "व्यक्तिगत पहचान या लाभ से पहले जनहित के परिणाम रखें।" },
     ],
-    eligibilityTitle: "कौन भाग ले सकता है?", eligibilityText: "लोकतांत्रिक और संवैधानिक मूल्यों में विश्वास रखने वाले तथा ईमानदारी, सम्मान और सेवाभाव से योगदान देने के इच्छुक सभी लोग इस संवाद में स्वागत योग्य हैं। औपचारिक सदस्यता या नेतृत्व के मानदंड तय होने पर स्पष्ट रूप से प्रकाशित किए जाएँगे।", eligibilityNote: "एक प्रस्तावित शुरुआत — औपचारिक सदस्यता नीति नहीं।",
-    joinLabel: "आपकी आवाज़ यहाँ मायने रखती है", joinTitle: "बदलाव को आकार देने में सबकी भागीदारी उसे मज़बूत बनाती है।", joinText: "भारत का भविष्य हम सबकी साझा ज़िम्मेदारी है। इस पहल के आकार लेने के साथ अपने सवाल, अनुभव और विचार साझा करें।", joinCta: "हमारे सिद्धांत पढ़ें",
-    transparencyLabel: "खुलेपन के साथ निर्माण", transparencyText: "यह एक प्रस्तावित पहल है। इसकी औपचारिक संरचना, भागीदारी प्रक्रिया और नीतियाँ विकसित की जा रही हैं और तय होने पर पारदर्शी रूप से साझा की जाएँगी। सार्वजनिक संपर्क माध्यम तय होने पर प्रकाशित किया जाएगा।",
-    footerLine: "अधिक सक्षम, जवाबदेह और समावेशी भारत के लिए विचार।", contact: "संपर्क और भागीदारी", transparency: "पारदर्शिता", top: "ऊपर जाएँ", copyright: "© 2026 भारत सुधार पार्टी पहल। सर्वाधिकार सुरक्षित।",
+    profilesNote: "सत्यापित जानकारी उपलब्ध होने तक नेतृत्व के प्रोफ़ाइल या पदनाम प्रकाशित नहीं किए जाएँगे।",
+    transparencyEyebrow: "पारदर्शिता की प्रतिबद्धता",
+    transparencyTitle: "सार्वजनिक जवाबदेही, स्पष्ट रूप से।",
+    transparencyText: "यह पहल सार्वजनिक जवाबदेही और भविष्य में वित्तीय विवरण प्रकाशित करने के लिए प्रतिबद्ध है, जो लागू कानूनी आवश्यकताओं के अधीन होंगे। वर्तमान में कोई वित्तीय विवरण उपलब्ध होने का दावा नहीं किया जा रहा है।",
+    disclosuresNote: "भविष्य के वित्तीय विवरण · लागू कानूनी आवश्यकताओं के अधीन",
+    joinEyebrow: "आंदोलन से जुड़ें",
+    joinTitle: "पहल के विकसित होने के साथ संभावित योगदान के बारे में जानें।",
+    joinText: "पेशेवर अनुभव, समुदाय का ज्ञान और विचारपूर्ण सवाल—सभी जनजीवन में योगदान दे सकते हैं। औपचारिक भागीदारी प्रक्रिया अभी स्वीकृत नहीं हुई है।",
+    joinNotice: "यह पृष्ठ केवल जानकारी के लिए है। सदस्यता पंजीकरण उपलब्ध नहीं है और कोई व्यक्तिगत जानकारी एकत्र नहीं की जाती।",
+    joinCta: "शासन व्यवस्था का दृष्टिकोण पढ़ें",
+    footerLine: "अधिक सक्षम, जवाबदेह और समावेशी भारत के लिए विचार।",
+    footerContact: "संपर्क करें",
+    footerContactNote: "सत्यापित संपर्क विवरण यहाँ प्रकाशित किए जाएँगे।",
+    footerTransparency: "पारदर्शिता की प्रतिबद्धता",
+    footerTop: "ऊपर जाएँ",
+    copyright: "© 2027 भारत सुधार पार्टी पहल।",
   },
 };

@@ -17,9 +17,11 @@ interface SiteShellProps {
 }
 
 const navigation: ReadonlyArray<{ id: SectionId; label: keyof HeaderCopy["nav"] }> = [
+  { id: "why", label: "why" },
   { id: "vision", label: "vision" },
-  { id: "issues", label: "issues" },
-  { id: "leadership", label: "leadership" },
+  { id: "governance", label: "governance" },
+  { id: "priorities", label: "priorities" },
+  { id: "leadership-transparency", label: "leadership-transparency" },
   { id: "join", label: "join" },
 ];
 
@@ -30,7 +32,7 @@ function Header({ copy, language }: { copy: HeaderCopy; language: Language }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (!menuOpen || !window.matchMedia("(max-width: 700px)").matches) return;
+    if (!menuOpen || !window.matchMedia("(max-width: 980px)").matches) return;
     navigationRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
   }, [menuOpen]);
 

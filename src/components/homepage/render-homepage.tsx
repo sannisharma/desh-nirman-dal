@@ -1,6 +1,15 @@
 import type { Language } from "./content";
 import { content } from "./content";
-import { Footer, Hero, Issues, Join, Leadership, Vision } from "./sections";
+import {
+  GovernanceSection,
+  Hero,
+  HomepageFooter,
+  JoinSection,
+  LeadershipTransparencySection,
+  PrioritiesSection,
+  VisionMissionSection,
+  WhySection,
+} from "./sections";
 import SiteShell from "./site-shell";
 
 export default function RenderHomepage({ language }: { language: Language }) {
@@ -13,13 +22,15 @@ export default function RenderHomepage({ language }: { language: Language }) {
       main={
         <>
           <Hero copy={copy} />
-          <Vision copy={copy} />
-          <Issues copy={copy} />
-          <Leadership copy={copy} />
-          <Join copy={copy} />
+          <WhySection copy={copy} />
+          <VisionMissionSection copy={copy} />
+          <GovernanceSection copy={copy} />
+          <PrioritiesSection copy={copy} />
+          <LeadershipTransparencySection copy={copy} />
+          <JoinSection copy={copy} />
         </>
       }
-      footer={<Footer copy={copy} />}
+      footer={<HomepageFooter copy={copy} />}
     />
   );
 }
