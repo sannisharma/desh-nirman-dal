@@ -140,9 +140,6 @@ export function PrioritiesSection({ copy }: { copy: HomeCopy }) {
             </article>
           ))}
         </div>
-        <p className="publication-note"><span className="publication-dot" />
-          <span className="status-label status-label--quiet">{copy.statuses.comingSoon}</span>{copy.comingSoonText}
-        </p>
       </div>
     </section>
   );

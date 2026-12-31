@@ -6,7 +6,6 @@ export interface StatusLabels {
   proposedPriority: string;
   underDevelopment: string;
   awaitingPublication: string;
-  comingSoon: string;
 }
 
 export interface AgendaItem {
@@ -50,7 +49,6 @@ export interface HomeCopy {
   prioritiesTitle: string;
   prioritiesText: string;
   policyDisclaimer: string;
-  comingSoonText: string;
   statuses: StatusLabels;
   priorities: AgendaItem[];
   leadershipEyebrow: string;
@@ -81,7 +79,7 @@ export const content: Record<Language, HomeCopy> = {
     nav: { why: "About", vision: "Vision", governance: "Governance", priorities: "Agenda", "leadership-transparency": "Leadership", join: "Join" },
     switch: "हिन्दी", menu: "Open navigation", close: "Close navigation",
     heroEyebrow: "India Reform Party · A proposed national initiative",
-    heroTitle: "Bring professional thinking into public service.",
+    heroTitle: "A New Direction for Indian Politics",
     heroText: "India Reform Party welcomes the contribution of experience across technology, engineering, management, education, healthcare and other fields—alongside citizens’ knowledge, constitutional values and democratic accountability.",
     heroAgendaCta: "Explore proposed priorities", heroJoinCta: "Learn about participation",
     visual: "Progress, by participation", visualSub: "Expertise in service of the public.",
@@ -107,12 +105,10 @@ export const content: Record<Language, HomeCopy> = {
     prioritiesTitle: "Proposed priorities, developed in the open.",
     prioritiesText: "These themes are proposed priorities for public discussion. Detailed policy material is under development.",
     policyDisclaimer: "These are proposed priorities. They are not officially adopted or implemented policies.",
-    comingSoonText: "Detailed policy publications are forthcoming as proposals are developed; no publication date is being promised.",
     statuses: {
       proposedPriority: "Proposed Priority",
       underDevelopment: "Under Development",
       awaitingPublication: "Awaiting Publication",
-      comingSoon: "Coming Soon",
     },
     priorities: [
       { title: "Education and Employment", body: "Explore quality learning, skills, pathways to work and dignified livelihood opportunities.", icon: "opportunity" },
@@ -135,8 +131,8 @@ export const content: Record<Language, HomeCopy> = {
     transparencyText: "The initiative is committed to public accountability and to future financial disclosures, subject to applicable legal requirements. No financial disclosures are being represented as currently available.",
     disclosuresNote: "Future financial disclosures · subject to applicable legal requirements",
     joinEyebrow: "Join the Movement",
-    joinTitle: "Learn how people may contribute as the initiative develops.",
-    joinText: "Professional experience, community knowledge and thoughtful questions can all contribute to public life. The formal participation process has not yet been approved.",
+    joinTitle: "Be Part of India's Transformation.",
+    joinText: "India’s future is a shared responsibility. Bring your questions, experience and ideas as this initiative takes shape.",
     joinNotice: "This page is informational only. There is no membership registration and no personal information is collected.",
     joinCta: "Read the governance approach",
     footerLine: "Ideas for a more capable, accountable and inclusive India.",
@@ -151,7 +147,7 @@ export const content: Record<Language, HomeCopy> = {
     nav: { why: "परिचय", vision: "दृष्टि", governance: "शासन", priorities: "एजेंडा", "leadership-transparency": "नेतृत्व", join: "जुड़ें" },
     switch: "English", menu: "नेविगेशन खोलें", close: "नेविगेशन बंद करें",
     heroEyebrow: "भारत सुधार पार्टी · एक प्रस्तावित राष्ट्रीय पहल",
-    heroTitle: "जनसेवा में पेशेवर सोच और नागरिक भागीदारी।",
+    heroTitle: "भारतीय राजनीति के लिए एक नई दिशा।",
     heroText: "भारत सुधार पार्टी तकनीक, इंजीनियरिंग, प्रबंधन, शिक्षा, स्वास्थ्य सेवा और अन्य क्षेत्रों के अनुभव का योगदान आमंत्रित करती है—नागरिकों के ज्ञान, संवैधानिक मूल्यों और लोकतांत्रिक जवाबदेही के साथ।",
     heroAgendaCta: "प्रस्तावित प्राथमिकताएँ देखें", heroJoinCta: "भागीदारी के बारे में जानें",
     visual: "भागीदारी से प्रगति", visualSub: "जनहित में विशेषज्ञता का योगदान।",
@@ -177,12 +173,10 @@ export const content: Record<Language, HomeCopy> = {
     prioritiesTitle: "खुलेपन के साथ विकसित होती प्रस्तावित प्राथमिकताएँ।",
     prioritiesText: "ये विषय सार्वजनिक चर्चा के लिए प्रस्तावित प्राथमिकताएँ हैं। विस्तृत नीति सामग्री विकासाधीन है।",
     policyDisclaimer: "ये प्राथमिकताएँ प्रस्तावित हैं; इन्हें आधिकारिक रूप से स्वीकृत या लागू नीतियों के रूप में प्रस्तुत नहीं किया जा रहा है।",
-    comingSoonText: "प्रस्ताव विकसित होने के साथ विस्तृत नीति प्रकाशन उपलब्ध होंगे; प्रकाशन की कोई तारीख़ घोषित नहीं की जा रही है।",
     statuses: {
       proposedPriority: "प्रस्तावित प्राथमिकता",
       underDevelopment: "विकासाधीन",
       awaitingPublication: "प्रकाशन की प्रतीक्षा में",
-      comingSoon: "जल्द उपलब्ध होगा",
     },
     priorities: [
       { title: "शिक्षा और रोज़गार", body: "गुणवत्तापूर्ण शिक्षा, कौशल, काम तक पहुँच और सम्मानजनक आजीविका के अवसरों पर विचार।", icon: "opportunity" },
@@ -205,8 +199,8 @@ export const content: Record<Language, HomeCopy> = {
     transparencyText: "यह पहल सार्वजनिक जवाबदेही और भविष्य में वित्तीय विवरण प्रकाशित करने के लिए प्रतिबद्ध है, जो लागू कानूनी आवश्यकताओं के अधीन होंगे। वर्तमान में कोई वित्तीय विवरण उपलब्ध होने का दावा नहीं किया जा रहा है।",
     disclosuresNote: "भविष्य के वित्तीय विवरण · लागू कानूनी आवश्यकताओं के अधीन",
     joinEyebrow: "आंदोलन से जुड़ें",
-    joinTitle: "पहल के विकसित होने के साथ संभावित योगदान के बारे में जानें।",
-    joinText: "पेशेवर अनुभव, समुदाय का ज्ञान और विचारपूर्ण सवाल—सभी जनजीवन में योगदान दे सकते हैं। औपचारिक भागीदारी प्रक्रिया अभी स्वीकृत नहीं हुई है।",
+    joinTitle: "भारत के बदलाव का हिस्सा बनें।",
+    joinText: "भारत का भविष्य हम सबकी साझा ज़िम्मेदारी है। इस पहल के आकार लेने के साथ अपने सवाल, अनुभव और विचार साझा करें।",
     joinNotice: "यह पृष्ठ केवल जानकारी के लिए है। सदस्यता पंजीकरण उपलब्ध नहीं है और कोई व्यक्तिगत जानकारी एकत्र नहीं की जाती।",
     joinCta: "शासन व्यवस्था का दृष्टिकोण पढ़ें",
     footerLine: "अधिक सक्षम, जवाबदेह और समावेशी भारत के लिए विचार।",
