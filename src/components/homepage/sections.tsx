@@ -4,7 +4,7 @@ import { Arrow, Brand, Emblem, Eyebrow } from "./primitives";
 
 export function Hero({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="hero page-shell" id="top">
+    <section className="hero page-shell" id="top" tabIndex={-1}>
       <div className="hero-copy">
         <Eyebrow>{copy.heroEyebrow}</Eyebrow>
         <h1>{copy.heroTitle}</h1>
@@ -33,7 +33,7 @@ export function Hero({ copy }: { copy: HomeCopy }) {
 
 export function Vision({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="vision-section" id="vision">
+    <section className="vision-section" id="vision" tabIndex={-1}>
       <div className="page-shell vision-grid">
         <div className="section-heading">
           <Eyebrow>{copy.visionLabel}</Eyebrow>
@@ -63,7 +63,7 @@ const issueIconPaths: Record<IssueIconName, ReactNode> = {
 
 export function Issues({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="issues-section" id="issues">
+    <section className="issues-section" id="issues" tabIndex={-1}>
       <div className="page-shell">
         <div className="section-heading section-heading--wide">
           <Eyebrow>{copy.issuesLabel}</Eyebrow>
@@ -89,7 +89,7 @@ export function Issues({ copy }: { copy: HomeCopy }) {
 
 export function Leadership({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="leadership-section" id="leadership">
+    <section className="leadership-section" id="leadership" tabIndex={-1}>
       <div className="page-shell leadership-layout">
         <div className="leadership-main">
           <Eyebrow>{copy.principlesLabel}</Eyebrow>
@@ -121,7 +121,7 @@ export function Leadership({ copy }: { copy: HomeCopy }) {
 
 export function Join({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="join-section" id="join">
+    <section className="join-section" id="join" tabIndex={-1}>
       <div className="page-shell">
         <div className="join-panel">
           <div className="join-orbit join-orbit--one" /><div className="join-orbit join-orbit--two" />
@@ -139,7 +139,7 @@ export function Join({ copy }: { copy: HomeCopy }) {
 
 export function Footer({ copy }: { copy: HomeCopy }) {
   return (
-    <footer className="site-footer" id="transparency">
+    <footer className="site-footer" id="transparency" tabIndex={-1}>
       <div className="page-shell">
         <div className="footer-main">
           <div className="footer-brand-group"><Brand footer /><p>{copy.footerLine}</p></div>
