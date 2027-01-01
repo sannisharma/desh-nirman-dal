@@ -591,3 +591,73 @@ a:focus-visible,button:focus-visible { outline: 3px solid #d99253; outline-offse
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.information-page {
+  max-width: 960px;
+  padding-top: 35px;
+  padding-bottom: 100px;
+}
+
+.breadcrumbs { margin-bottom: 53px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: 9px; color: #788177; font-size: 10px; }
+.breadcrumbs a { color: #66776c; text-decoration: none; }
+.breadcrumbs a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumbs [aria-current="page"] { color: var(--navy); font-weight: 600; }
+.breadcrumb-separator { color: #b1b8af; }
+.information-page-heading { max-width: 810px; padding-bottom: 51px; }
+.information-page-heading .eyebrow { margin-bottom: 20px; }
+.information-page-heading h1 {
+  max-width: 780px;
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-geist-sans), "Noto Sans Devanagari", "Mangal", sans-serif;
+  font-size: clamp(40px, 5.2vw, 62px);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.12;
+}
+.information-page-intro { max-width: 720px; margin: 22px 0 0; color: var(--ink-muted); font-size: 15px; line-height: 1.9; }
+.information-page-sections { border-top: 1px solid var(--line); }
+.information-section { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 28px; padding: 39px 0 43px; border-bottom: 1px solid var(--line); scroll-margin-top: 110px; }
+.information-section-index { padding-top: 6px; color: var(--saffron); font-size: 10px; letter-spacing: .14em; }
+.information-section-body { max-width: 790px; }
+.information-section-body h2 { margin: 0 0 17px; color: var(--navy); font-size: clamp(25px, 3vw, 34px); font-weight: 500; letter-spacing: -.035em; line-height: 1.3; }
+.information-section-body > p { margin: 0 0 14px; color: var(--ink-muted); font-size: 13px; line-height: 1.9; }
+.information-section-body > p:last-child { margin-bottom: 0; }
+.information-emphasis { margin-top: 22px !important; padding: 16px 19px; border-left: 2px solid var(--saffron); background: #f1f2ed; color: var(--navy) !important; font-size: 12px !important; }
+.information-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.information-point { min-height: 116px; display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 12px; padding: 17px 16px; border: 1px solid var(--line); background: rgb(255 255 255 / 45%); }
+.information-point-index { padding-top: 2px; color: var(--green); font-size: 9px; letter-spacing: .1em; }
+.information-point h3 { margin: 0; color: var(--navy); font-size: 13px; font-weight: 650; line-height: 1.5; }
+.information-point p { margin: 7px 0 0; color: var(--ink-muted); font-size: 11px; line-height: 1.75; }
+.info-footer .footer-main { grid-template-columns: 1fr auto auto; }
+.info-footer-top { display: inline-flex; align-items: center; gap: 8px; color: #707c78; font-size: 10px; text-decoration: none; }
+.info-footer-top svg { width: 14px; height: 14px; transform: rotate(-45deg); }
+
+.homepage--hindi .information-page-heading h1,
+.homepage--hindi .information-section-body h2 {
+  font-family: "Noto Sans Devanagari", "Mangal", var(--font-geist-sans), sans-serif;
+  letter-spacing: -.035em;
+  line-height: 1.4;
+}
+.homepage--hindi .information-page-intro,
+.homepage--hindi .information-section-body > p,
+.homepage--hindi .information-point p { line-height: 2; }
+
+@media (max-width: 700px) {
+  .information-page { padding-top: 26px; padding-bottom: 69px; }
+  .breadcrumbs { margin-bottom: 36px; }
+  .information-page-heading { padding-bottom: 35px; }
+  .information-page-heading h1 { font-size: clamp(36px, 10vw, 48px); }
+  .information-page-intro { margin-top: 17px; font-size: 13px; }
+  .information-section { grid-template-columns: 27px minmax(0, 1fr); gap: 12px; padding: 28px 0 31px; }
+  .information-section-body h2 { margin-bottom: 13px; font-size: 25px; }
+  .information-section-body > p { font-size: 12px; }
+  .information-points { grid-template-columns: 1fr; gap: 9px; margin-top: 17px; }
+  .information-point { min-height: 0; padding: 15px 14px; }
+  .info-footer .footer-main { grid-template-columns: 1fr auto; }
+  .info-footer .footer-brand-group { grid-column: 1 / -1; }
+  .homepage--hindi .information-page-heading h1,
+  .homepage--hindi .information-section-body h2 { line-height: 1.5; }
+}
