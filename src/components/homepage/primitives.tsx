@@ -13,9 +13,9 @@ export function Emblem() {
   );
 }
 
-export function Brand({ footer = false }: { footer?: boolean }) {
+export function Brand({ footer = false, href = "#top" }: { footer?: boolean; href?: string }) {
   return (
-    <a className={`brand${footer ? " brand--footer" : ""}`} href="#top" aria-label="India Reform Party — home">
+    <a className={`brand${footer ? " brand--footer" : ""}`} href={href} aria-label="India Reform Party — home">
       <Emblem />
       <span className="brand-copy">
         <span className="brand-name">India Reform Party</span>
